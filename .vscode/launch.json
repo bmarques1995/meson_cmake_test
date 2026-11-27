@@ -1,0 +1,97 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Win Meson: Setup",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "mesonbuild.mesonmain",
+      "args": [
+        "setup",
+        "${workspaceFolder}/meson_cmake_targets/build",
+        "${workspaceFolder}/meson_cmake_targets",
+        "-Dlibrary_type=shared",
+        "--prefix=\"${workspaceFolder}/sample/install_win\"",
+        "--reconfigure"
+      ],
+      "console": "integratedTerminal",
+      "python": "${workspaceFolder}/.win_venv/Scripts/python.exe",
+      "justMyCode": false
+    },
+    {
+      "name": "Win Meson: Compile",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "mesonbuild.mesonmain",
+      "args": [
+        "compile",
+        "-C",
+        "${workspaceFolder}/meson_cmake_targets/build",
+      ],
+      "console": "integratedTerminal",
+      "python": "${workspaceFolder}/.win_venv/Scripts/python.exe",
+      "justMyCode": false
+    },
+    {
+      "name": "Win Meson: Install",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "mesonbuild.mesonmain",
+      "args": [
+        "install",
+        "-C",
+        "${workspaceFolder}/meson_cmake_targets/build"
+      ],
+      "console": "integratedTerminal",
+      "python": "${workspaceFolder}/.win_venv/Scripts/python.exe",
+      "justMyCode": false
+    },
+    {
+      "name": "Lin Meson: Setup",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "mesonbuild.mesonmain",
+      "args": [
+        "setup",
+        "${workspaceFolder}/meson_cmake_targets/build_lin",
+        "${workspaceFolder}/meson_cmake_targets/",
+        "-Dlibrary_type=shared",
+        "--prefix=${workspaceFolder}/sample/install_lin",
+        "--native-file",
+        "${workspaceFolder}/meson_cmake_targets/clang.ini",
+        "--reconfigure"
+      ],
+      "console": "integratedTerminal",
+      "python": "${workspaceFolder}/.unix_venv/bin/python",
+      "justMyCode": false
+    },
+    {
+      "name": "Lin Meson: Compile",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "mesonbuild.mesonmain",
+      "args": [
+        "compile",
+        "-C",
+        "${workspaceFolder}/meson_cmake_targets/build_lin",
+      ],
+      "console": "integratedTerminal",
+      "python": "${workspaceFolder}/.unix_venv/bin/python",
+      "justMyCode": false
+    },
+    {
+      "name": "Lin Meson: Install",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "mesonbuild.mesonmain",
+      "args": [
+        "install",
+        "-C",
+        "${workspaceFolder}/meson_cmake_targets/build_lin"
+      ],
+      "console": "integratedTerminal",
+      "python": "${workspaceFolder}/.unix_venv/bin/python",
+      "justMyCode": false
+    }
+  ]
+}

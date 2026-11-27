@@ -1,2 +1,5 @@
 meson_cmake_targets/
-install/
+*install*/
+meson_fork/
+out/
+.*venv/
